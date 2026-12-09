@@ -15,8 +15,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK components
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMGR=""
+          for d in "$ANDROID_HOME/cmdline-tools/latest/bin" "$ANDROID_HOME/cmdline-tools/bin" "$ANDROID_HOME/tools/bin"; do
+            if [ -x "$d/sdkmanager" ]; then SDKMGR="$d/sdkmanager"; break; fi
+          done
+          if [ -n "$SDKMGR" ]; then
+            yes | "$SDKMGR" --licenses || true
+            "$SDKMGR" "platforms;android-35" "build-tools;35.0.0" "platform-tools" || true
+          else
+            echo "sdkmanager not found, using preinstalled SDK"
+          fi
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v3
         with:
