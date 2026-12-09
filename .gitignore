@@ -1,0 +1,10 @@
+# Dependências e arquivos gerados (não vão para o GitHub)
+node_modules/
+android/build/
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/public/
+android/gradle/wrapper/gradle-wrapper.jar
+android/capacitor-cordova-android-plugins/src/main/libs/
+*.log
+.DS_Store
