@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lembrete de Remédios</string>
+    <string name="add_medicine">+ Adicionar remédio</string>
+    <string name="doses_today">Doses de hoje</string>
+    <string name="read_prescription">Ler receita médica</string>
+    <string name="voice_family">Voz e família</string>
+    <string name="new_medicine">Novo remédio</string>
+    <string name="save_medicine">Salvar remédio</string>
+    <string name="take">Tomei</string>
+    <string name="skip">Pular</string>
+    <string name="snooze">Adiar 10 min</string>
+    <string name="listen_dose">Ouvir a dose</string>
+</resources>

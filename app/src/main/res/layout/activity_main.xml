@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scrollMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_bg"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quarta-feira, 9 de dezembro"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/pillVoice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/pill_dark"
+                android:paddingLeft="16dp"
+                android:paddingTop="8dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="8dp"
+                android:text="🔊 Voz ligada"
+                android:textAllCaps="false"
+                android:textColor="@color/dark_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pillAlarm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/pill_dark"
+                android:paddingLeft="16dp"
+                android:paddingTop="8dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="8dp"
+                android:text="🔊 Alarme ligado"
+                android:textAllCaps="false"
+                android:textColor="@color/dark_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Na hora da dose, o alarme abre em tela cheia com o app aberto. Com o app fechado ou o celular bloqueado, esta página não consegue tocar por cima da tela de bloqueio — isso só é possível na versão instalada como aplicativo (APK)."
+            android:textAllCaps="false"
+            android:textColor="@color/dark_dim"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/buttonAddMedicine"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/button_aqua"
+            android:text="+ Adicionar remédio"
+            android:textAllCaps="false"
+            android:textColor="@color/aqua_dark_text"
+            android:textSize="24sp"
+            android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+        <LinearLayout
+            android:id="@+id/formMedicine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/card_dark"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Novo remédio"
+                android:textAllCaps="false"
+                android:textColor="@color/dark_text"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/editMedicineName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/input_dark"
+                android:padding="16dp"
+                android:minHeight="56dp"
+                android:hint="Ex.: Losartana"
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/dark_dim"
+                android:textSize="20sp" />
+
+            <EditText
+                android:id="@+id/editDose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_dark"
+                android:padding="16dp"
+                android:minHeight="56dp"
+                android:hint="Ex.: 50 mg, 1 comp."
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/dark_dim"
+                android:textSize="18sp" />
+
+            <Spinner
+                android:id="@+id/spinnerType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Horários das doses"
+                android:textAllCaps="false"
+                android:textColor="@color/dark_text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/editTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/input_dark"
+                android:padding="16dp"
+                android:minHeight="56dp"
+                android:hint="08:00"
+                android:inputType="time"
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/dark_dim"
+                android:textSize="20sp" />
+
+            <Button
+                android:id="@+id/buttonAddTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@android:color/transparent"
+                android:text="+ Adicionar horário"
+                android:textAllCaps="false"
+                android:textColor="@color/aqua"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+            <TextView
+                android:id="@+id/textTimes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="08:00"
+                android:textAllCaps="false"
+                android:textColor="@color/dark_text"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/editInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_dark"
+                android:padding="16dp"
+                android:minHeight="56dp"
+                android:hint="De quantas em quantas horas? Ex.: 8"
+                android:inputType="number"
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/dark_dim"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/buttonGerarHorarios"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@android:color/transparent"
+                android:text="Gerar horários a cada X horas"
+                android:textAllCaps="false"
+                android:textColor="@color/aqua"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Cor do remédio"
+                android:textAllCaps="false"
+                android:textColor="@color/dark_text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/radioColors"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Teal" android:textColor="@color/dark_text" android:checked="true" />
+                <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Azul" android:textColor="@color/dark_text" />
+                <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Violeta" android:textColor="@color/dark_text" />
+                <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rosa" android:textColor="@color/dark_text" />
+                <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Âmbar" android:textColor="@color/dark_text" />
+                <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verde" android:textColor="@color/dark_text" />
+            </RadioGroup>
+
+            <EditText
+                android:id="@+id/editDays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_dark"
+                android:padding="16dp"
+                android:minHeight="56dp"
+                android:hint="Por quantos dias? (opcional) Ex.: 7"
+                android:inputType="number"
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/dark_dim"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/editStock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_dark"
+                android:padding="16dp"
+                android:minHeight="56dp"
+                android:hint="Quantos restam? (opcional) Ex.: 30"
+                android:inputType="number"
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/dark_dim"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/editNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_dark"
+                android:padding="16dp"
+                android:minHeight="56dp"
+                android:hint="Observação — Ex.: depois do café"
+                android:textColor="@color/dark_text"
+                android:textColorHint="@color/dark_dim"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/buttonPhotoPackage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/card_dark"
+                android:text="Foto da embalagem (opcional)"
+                android:textAllCaps="false"
+                android:textColor="@color/dark_text"
+                android:textSize="16sp"
+                android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+            <ImageView
+                android:id="@+id/imagePackage"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="8dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonSaveMedicine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/button_aqua"
+                android:text="Salvar remédio"
+                android:textAllCaps="false"
+                android:textColor="@color/aqua_dark_text"
+                android:textSize="20sp"
+                android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/cardNextDose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/card_green"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/textNextDoseLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PRÓXIMA DOSE"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textNextDose"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Nenhum remédio cadastrado"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textNextDoseDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/buttonListenNext"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/button_outline_white"
+                android:text="🔊 Ouvir a dose"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+            <Button
+                android:id="@+id/buttonTakenNext"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/button_white"
+                android:text="Tomei"
+                android:textAllCaps="false"
+                android:textColor="@color/deep_green"
+                android:textSize="24sp"
+                android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textMissed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/card_dark"
+            android:padding="16dp"
+            android:text="Dose esquecida"
+            android:textAllCaps="false"
+            android:textColor="@color/red_alert"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Doses de hoje"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/listDoses"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Ler receita médica"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Tire uma foto da receita: o app lê o nome de cada remédio, a quantidade a tomar e por quantos dias. Depois é só conferir e salvar."
+            android:textAllCaps="false"
+            android:textColor="@color/dark_dim"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/buttonPhotoPrescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/button_aqua"
+            android:text="📷 Tirar foto da receita"
+            android:textAllCaps="false"
+            android:textColor="@color/aqua_dark_text"
+            android:textSize="20sp"
+            android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+        <Button
+            android:id="@+id/buttonGalleryPrescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_dark"
+            android:text="🖼 Escolher da galeria"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_text"
+            android:textSize="18sp"
+            android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+        <ImageView
+            android:id="@+id/imagePrescription"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="8dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Voz e família"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/buttonVoiceOn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/pill_dark"
+                android:text="Voz ligada"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+            <Button
+                android:id="@+id/buttonVoiceTest"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:layout_weight="1"
+                android:background="@drawable/card_dark"
+                android:text="Ouvir exemplo"
+                android:textAllCaps="false"
+                android:textColor="@color/dark_text"
+                android:textSize="16sp"
+                android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/editFamilyName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_dark"
+            android:padding="16dp"
+            android:minHeight="56dp"
+            android:hint="Nome do familiar"
+            android:textColor="@color/dark_text"
+            android:textColorHint="@color/dark_dim"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/editFamilyPhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_dark"
+            android:padding="16dp"
+            android:minHeight="56dp"
+            android:hint="WhatsApp do familiar (com DDD)"
+            android:inputType="phone"
+            android:textColor="@color/dark_text"
+            android:textColorHint="@color/dark_dim"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/buttonNotifyFamily"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_dark"
+            android:text="Avisar no WhatsApp"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_text"
+            android:textSize="18sp"
+            android:textStyle="bold" android:backgroundTint="@null"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:singleLine="false" />
+
+
+    </LinearLayout>
+</ScrollView>
